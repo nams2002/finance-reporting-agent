@@ -1,0 +1,5 @@
+2026-05-19 21:40:48,989 INFO run AdjustmentsAgent — model=o4-mini coa=data/chart_of_accounts.csv adj=data/manual_adjustments.json out=output offline=True
+2026-05-19 21:40:48,996 INFO run Done. accepted=7 warnings=0 quarantined=1 rejected=2 (total=10)
+2026-05-19 21:40:48,996 INFO run JSON  → output\adjustments_report.json
+2026-05-19 21:40:48,998 INFO run MD    → output\adjustments_report.md
+2026-05-19 21:40:48,998 INFO run Log   → output\run_20260519T161048.log

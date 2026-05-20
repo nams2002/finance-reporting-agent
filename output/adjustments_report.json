@@ -1,0 +1,331 @@
+{
+  "run_id": "a49140df-739d-44c0-8587-4ce744a05422",
+  "period": "2024-Q4",
+  "functional_currency": "USD",
+  "timestamp": "2026-05-19T17:16:21.766331",
+  "summary": {
+    "total": 10,
+    "accepted": 7,
+    "accepted_with_warnings": 0,
+    "quarantined": 1,
+    "rejected": 2
+  },
+  "results": [
+    {
+      "je_id": "JE-001",
+      "processing_id": "72b2af36-65bd-4d37-8e7a-27e1a30cff29",
+      "input_hash": "efdc422b158a51879fa230a430e9f2f48541ae1fd295f78fc4b0656335c0aac3",
+      "status": "ACCEPTED",
+      "findings": [],
+      "explanation": "",
+      "suggested_fix": null,
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {},
+        "llm_self_check": "skipped",
+        "llm_notes": "JE accepted with no findings; no fix to verify."
+      },
+      "llm_call_ids": [],
+      "timestamp": "2026-05-19T17:15:49.040974"
+    },
+    {
+      "je_id": "JE-002",
+      "processing_id": "bf30d5c9-506b-4a29-9dc2-0bf3bae6ead8",
+      "input_hash": "d5e5a353a04bbccb43e8ebe020799a7ab977ef2c3eb0ce146010fa72249ae417",
+      "status": "REJECTED",
+      "findings": [
+        {
+          "rule_id": "BALANCE",
+          "severity": "ERROR",
+          "message": "Debits ($28,500.00) ≠ Credits ($25,000.00); out of balance by $3,500.00.",
+          "evidence": {
+            "sum_debit": 28500.0,
+            "sum_credit": 25000.0,
+            "delta": 3500.0,
+            "tolerance": 1.0
+          }
+        },
+        {
+          "rule_id": "NORMAL_BALANCE_DIRECTION",
+          "severity": "INFO",
+          "message": "Crediting '6310' (Travel and Entertainment) — a Debit-normal account.",
+          "evidence": {
+            "account": "6310",
+            "normal_balance": "Debit",
+            "posted": "credit",
+            "amount": 25000.0
+          }
+        }
+      ],
+      "explanation": "In JE-002, the debit to Marketing and Advertising (6300) is $28,500, but the credit to Travel and Entertainment (6310) is only $25,000, leaving the entry $3,500 out of balance. It appears you meant to reverse the entire $28,500 from Travel into Marketing.",
+      "suggested_fix": {
+        "fix_type": "ADJUST_AMOUNT",
+        "confidence": "HIGH",
+        "details": {
+          "line_index": 1,
+          "field": "credit",
+          "to_amount": 28500.0
+        },
+        "reasoning": "The memo indicates you wanted to move $28,500 from Travel (6310), so the credit line should match the $28,500 debit to Marketing (6300)."
+      },
+      "verifier": {
+        "mechanical_check": "pass",
+        "mechanical_evidence": {
+          "fix_type": "ADJUST_AMOUNT",
+          "details": {
+            "line_index": 1,
+            "field": "credit",
+            "to_amount": 28500.0
+          },
+          "post_fix_findings_count": 1,
+          "post_fix_errors": 0
+        },
+        "llm_self_check": "skipped",
+        "llm_notes": ""
+      },
+      "llm_call_ids": [
+        "chatcmpl-DhIKn13aky9oYYjJLzVgiedzR3TMk"
+      ],
+      "timestamp": "2026-05-19T17:16:00.278783"
+    },
+    {
+      "je_id": "JE-003",
+      "processing_id": "509ff05e-8960-4681-9306-a02c60e93698",
+      "input_hash": "00d3368332c245d07573533b1e789cb90d6a6668b7ac3f8d1ab59fd20d88ebf7",
+      "status": "ACCEPTED",
+      "findings": [
+        {
+          "rule_id": "NORMAL_BALANCE_DIRECTION",
+          "severity": "INFO",
+          "message": "Crediting '7310' (FX Gain/Loss - Unrealized) — a Debit-normal account.",
+          "evidence": {
+            "account": "7310",
+            "normal_balance": "Debit",
+            "posted": "credit",
+            "amount": 11200.0
+          }
+        }
+      ],
+      "explanation": "",
+      "suggested_fix": null,
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {},
+        "llm_self_check": "skipped",
+        "llm_notes": "JE accepted with no findings; no fix to verify."
+      },
+      "llm_call_ids": [],
+      "timestamp": "2026-05-19T17:16:00.278783"
+    },
+    {
+      "je_id": "JE-004",
+      "processing_id": "331a7a18-7908-48a0-99e6-2ab0e0f51895",
+      "input_hash": "b7bb99e2d5774f377a9b92305cfa62dc5a089167bdd801c630f980ca207e4d60",
+      "status": "ACCEPTED",
+      "findings": [],
+      "explanation": "",
+      "suggested_fix": null,
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {},
+        "llm_self_check": "skipped",
+        "llm_notes": "JE accepted with no findings; no fix to verify."
+      },
+      "llm_call_ids": [],
+      "timestamp": "2026-05-19T17:16:00.278783"
+    },
+    {
+      "je_id": "JE-005",
+      "processing_id": "94035057-74d4-47ca-a6c9-1fbc510a248a",
+      "input_hash": "cb485ffb1b8b74bc27525a6af8d566159cd3eaa4afc2c0244e11af7aa2154ab8",
+      "status": "QUARANTINED",
+      "findings": [
+        {
+          "rule_id": "ACCOUNT_EXISTS",
+          "severity": "ERROR",
+          "message": "Account '6315' does not exist in the COA.",
+          "evidence": {
+            "account": "6315"
+          }
+        },
+        {
+          "rule_id": "NORMAL_BALANCE_DIRECTION",
+          "severity": "INFO",
+          "message": "Crediting '6310' (Travel and Entertainment) — a Debit-normal account.",
+          "evidence": {
+            "account": "6310",
+            "normal_balance": "Debit",
+            "posted": "credit",
+            "amount": 18500.0
+          }
+        }
+      ],
+      "explanation": "Journal Entry JE-005 is trying to move conference travel expense to account 6315, but that account code isn’t in the chart of accounts. Because the entry net to zero once the two lines hit the same real account, this reclassification can’t post until we know the correct code. Please confirm or add the proper account for “Conference Travel” so we can complete the reclass.",
+      "suggested_fix": {
+        "fix_type": "OTHER",
+        "confidence": "LOW",
+        "details": {
+          "notes": "Account 6315 (‘Conference Travel’) does not exist in the COA. Please provide the valid account code or add this new account so we can map line 0 correctly."
+        },
+        "reasoning": "Line 0 references a non-existent account 6315; we need the intended account code for conference travel to complete the reclassification."
+      },
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {
+          "reason": "fix_type OTHER not mechanically verifiable or details malformed"
+        },
+        "llm_self_check": "skipped",
+        "llm_notes": ""
+      },
+      "llm_call_ids": [
+        "chatcmpl-DhIKvGkFdErOxOwpHciybcY8ihvsX"
+      ],
+      "timestamp": "2026-05-19T17:16:11.822373"
+    },
+    {
+      "je_id": "JE-006",
+      "processing_id": "fe328352-fb69-43d5-90de-a7cec82c0903",
+      "input_hash": "850afe170f1d50d5c753047627c698806b422a971c503aaef4937439ef8bcfc5",
+      "status": "ACCEPTED",
+      "findings": [],
+      "explanation": "",
+      "suggested_fix": null,
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {},
+        "llm_self_check": "skipped",
+        "llm_notes": "JE accepted with no findings; no fix to verify."
+      },
+      "llm_call_ids": [],
+      "timestamp": "2026-05-19T17:16:11.822373"
+    },
+    {
+      "je_id": "JE-007",
+      "processing_id": "661fca5a-ab87-499c-b255-3ec1f58c0220",
+      "input_hash": "08fc41e67fa56f7bc3ccdcaba2a98cc5506230334ac9ddbd9fa474c998f787b7",
+      "status": "ACCEPTED",
+      "findings": [
+        {
+          "rule_id": "NORMAL_BALANCE_DIRECTION",
+          "severity": "INFO",
+          "message": "Crediting '1250' (Deferred Tax Asset) — a Debit-normal account.",
+          "evidence": {
+            "account": "1250",
+            "normal_balance": "Debit",
+            "posted": "credit",
+            "amount": 38000.0
+          }
+        }
+      ],
+      "explanation": "",
+      "suggested_fix": null,
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {},
+        "llm_self_check": "skipped",
+        "llm_notes": "JE accepted with no findings; no fix to verify."
+      },
+      "llm_call_ids": [],
+      "timestamp": "2026-05-19T17:16:11.822373"
+    },
+    {
+      "je_id": "JE-008",
+      "processing_id": "57e71613-7078-4521-8ef2-6a123d555be6",
+      "input_hash": "a00338b482a76bcb7311302091ab293040af22cc9b8a65836a408477e84653ea",
+      "status": "REJECTED",
+      "findings": [
+        {
+          "rule_id": "NO_CIRCULAR_IC",
+          "severity": "ERROR",
+          "message": "Account '2170' appears as both debit and credit on this entry, netting to $0.00. The entry has no economic effect on this account.",
+          "evidence": {
+            "account": "2170",
+            "debit_sum": 320000.0,
+            "credit_sum": 320000.0,
+            "net": 0.0
+          }
+        },
+        {
+          "rule_id": "NORMAL_BALANCE_DIRECTION",
+          "severity": "INFO",
+          "message": "Debiting '2170' (Intercompany Payable) — a Credit-normal account.",
+          "evidence": {
+            "account": "2170",
+            "normal_balance": "Credit",
+            "posted": "debit",
+            "amount": 320000.0
+          }
+        }
+      ],
+      "explanation": "In JE-008, the entry debits and credits Intercompany Payable (account 2170) for the same $320,000, resulting in a zero net effect. Since this is a credit-normal account, the debit and credit cancel out and no balances change. To record a true intercompany settlement, you need to specify the actual offset account and amounts.",
+      "suggested_fix": {
+        "fix_type": "REJECT_NO_FIX",
+        "confidence": "HIGH",
+        "details": {
+          "notes": "This entry nets to zero by using the same account on both sides. Please provide the correct offset account and amounts to reflect the actual intercompany settlement."
+        },
+        "reasoning": "Because debiting and crediting account 2170 in the same entry cancels out, the journal has no economic effect. We recommend rejecting it until the proper offset is supplied."
+      },
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {
+          "reason": "fix_type REJECT_NO_FIX not mechanically verifiable or details malformed"
+        },
+        "llm_self_check": "skipped",
+        "llm_notes": ""
+      },
+      "llm_call_ids": [
+        "chatcmpl-DhIL6fNmnKQGkm6W2WogYCW1MxxSJ"
+      ],
+      "timestamp": "2026-05-19T17:16:21.766331"
+    },
+    {
+      "je_id": "JE-009",
+      "processing_id": "7a98b6e0-7eb7-4850-9159-cbcd2ad699bf",
+      "input_hash": "7cc3d5ecf552e00d412911f7f96259b7162f42df28ddae5643f72b103a1bbba5",
+      "status": "ACCEPTED",
+      "findings": [],
+      "explanation": "",
+      "suggested_fix": null,
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {},
+        "llm_self_check": "skipped",
+        "llm_notes": "JE accepted with no findings; no fix to verify."
+      },
+      "llm_call_ids": [],
+      "timestamp": "2026-05-19T17:16:21.766331"
+    },
+    {
+      "je_id": "JE-010",
+      "processing_id": "74505aa0-a343-405d-8422-4dd0178f2a87",
+      "input_hash": "fc22db76feedd3704f950833002a147d37e4a974f00a21deb5f51e6d9a9ce232",
+      "status": "ACCEPTED",
+      "findings": [
+        {
+          "rule_id": "NORMAL_BALANCE_DIRECTION",
+          "severity": "INFO",
+          "message": "Debiting '2210' (Long-term Debt) — a Credit-normal account.",
+          "evidence": {
+            "account": "2210",
+            "normal_balance": "Credit",
+            "posted": "debit",
+            "amount": 200000.0
+          }
+        }
+      ],
+      "explanation": "",
+      "suggested_fix": null,
+      "verifier": {
+        "mechanical_check": "skipped",
+        "mechanical_evidence": {},
+        "llm_self_check": "skipped",
+        "llm_notes": "JE accepted with no findings; no fix to verify."
+      },
+      "llm_call_ids": [],
+      "timestamp": "2026-05-19T17:16:21.766331"
+    }
+  ],
+  "coa_source": "data/chart_of_accounts.csv",
+  "adjustments_source": "data/manual_adjustments.json"
+}

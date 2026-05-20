@@ -1,0 +1,44 @@
+2026-05-19 21:56:23,591 INFO run AdjustmentsAgent — model=o4-mini coa=data/chart_of_accounts.csv adj=data/manual_adjustments.json out=output offline=False
+2026-05-19 21:56:23,863 INFO src.agent LLM call for JE-002 (status=REJECTED)
+2026-05-19 21:56:25,842 INFO httpx HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-05-19 21:56:25,844 ERROR src.explainer LLM call failed for JE-002
+Traceback (most recent call last):
+  File "C:\Users\Naman Nagi\Desktop\Assignment\src\explainer.py", line 149, in explain
+    completion = self.client.beta.chat.completions.parse(
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\resources\chat\completions\completions.py", line 183, in parse
+    return self._post(
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Invalid schema for response_format '_LLMResponse': In context=('properties', 'fix_details'), 'additionalProperties' is required to be supplied and to be false.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
+2026-05-19 21:56:25,863 INFO src.agent LLM call for JE-005 (status=QUARANTINED)
+2026-05-19 21:56:26,643 INFO httpx HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-05-19 21:56:26,644 ERROR src.explainer LLM call failed for JE-005
+Traceback (most recent call last):
+  File "C:\Users\Naman Nagi\Desktop\Assignment\src\explainer.py", line 149, in explain
+    completion = self.client.beta.chat.completions.parse(
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\resources\chat\completions\completions.py", line 183, in parse
+    return self._post(
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Invalid schema for response_format '_LLMResponse': In context=('properties', 'fix_details'), 'additionalProperties' is required to be supplied and to be false.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
+2026-05-19 21:56:26,644 INFO src.agent LLM call for JE-008 (status=REJECTED)
+2026-05-19 21:56:27,221 INFO httpx HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-05-19 21:56:27,222 ERROR src.explainer LLM call failed for JE-008
+Traceback (most recent call last):
+  File "C:\Users\Naman Nagi\Desktop\Assignment\src\explainer.py", line 149, in explain
+    completion = self.client.beta.chat.completions.parse(
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\resources\chat\completions\completions.py", line 183, in parse
+    return self._post(
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "C:\Users\Naman Nagi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.10_qbz5n2kfra8p0\LocalCache\local-packages\Python310\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Invalid schema for response_format '_LLMResponse': In context=('properties', 'fix_details'), 'additionalProperties' is required to be supplied and to be false.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
+2026-05-19 21:56:27,228 INFO run Done. accepted=7 warnings=0 quarantined=1 rejected=2 (total=10)
+2026-05-19 21:56:27,228 INFO run JSON  -> output\adjustments_report.json
+2026-05-19 21:56:27,228 INFO run MD    -> output\adjustments_report.md
+2026-05-19 21:56:27,228 INFO run Log   -> output\run_20260519T162623.log

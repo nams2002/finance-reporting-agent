@@ -1,0 +1,11 @@
+2026-05-19 21:58:00,474 INFO run AdjustmentsAgent — model=o4-mini coa=data/chart_of_accounts.csv adj=data/manual_adjustments.json out=output offline=False
+2026-05-19 21:58:00,614 INFO src.agent LLM call for JE-002 (status=REJECTED)
+2026-05-19 21:58:09,509 INFO httpx HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-19 21:58:09,524 INFO src.agent LLM call for JE-005 (status=QUARANTINED)
+2026-05-19 21:58:25,396 INFO httpx HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-19 21:58:25,398 INFO src.agent LLM call for JE-008 (status=REJECTED)
+2026-05-19 21:58:33,172 INFO httpx HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-19 21:58:33,176 INFO run Done. accepted=7 warnings=0 quarantined=1 rejected=2 (total=10)
+2026-05-19 21:58:33,176 INFO run JSON  -> output\adjustments_report.json
+2026-05-19 21:58:33,177 INFO run MD    -> output\adjustments_report.md
+2026-05-19 21:58:33,177 INFO run Log   -> output\run_20260519T162800.log
